@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+*.wav
+*.mp3
+*.log
+*.task
+vosk-model-small-en-us-0.15/
+vosk-model-small-en-us-0.15.zip

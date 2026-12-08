@@ -16,7 +16,11 @@ Please place links here to the README.md's for each of your labs here:
 [Lab 5. Observant Systems](https://github.com/manrongm/Interactive-Lab-Hub/tree/lab5/Lab%205)
 
 [Lab 6. Little Interactions Everywhere](https://github.com/manrongm/Interactive-Lab-Hub/tree/lab6/Lab%206)
+<<<<<<< HEAD
+=======
 
-Final Project
+[Final Project](https://github.com/manrongm/Interactive-Lab-Hub/tree/finalproject/final_project)
+>>>>>>> 9dc4bb2 (update readme)
+
 
 
