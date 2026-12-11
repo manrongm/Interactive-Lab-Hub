@@ -72,7 +72,7 @@ A typical interaction looks like this:
 3. Sunny turns toward the user and may start a friendly conversation.
 4. The user waves, and Sunny recognizes the gesture and responds.
 5. The user says "Hey" and asks Sunny a question.
-6. Sunny answers using its AI-generated voice.
+6. Sunny answers using its humanized warm voice.
 7. The user continues talking without repeating the wake word.
 8. If the user becomes quiet, Sunny may make a playful comment.
 9. The user says "Goodbye, Sunny" to end the conversation.
@@ -118,7 +118,7 @@ Our initial planned features included:
 As the project developed, we changed some of these ideas to focus more on natural conversation, gesture recognition, and Sunny's personality.
 
 <p align="center">
-  <img src="final_project/initial.jpg" width="600">
+  <img src="./initial.jpg" width="600">
   <br>
   <em>Figure 1. Concept sketch of Sunny.</em>
 </p>
@@ -145,7 +145,7 @@ As the project developed, we changed some of these ideas to focus more on natura
 |---|---|
 | Raspberry Pi 5 | Main computing device that runs Sunny's software. |
 | USB Webcam | Captures images for face detection, tracking, and gesture recognition. |
-| Microphone | Records wake words and user questions. |
+| USB Webcam embedded Microphone | Records wake words and user questions. |
 | USB Speaker | Plays Sunny's AI-generated voice. |
 | Two Servo Motors | Control horizontal rotation and vertical head movement. |
 | SparkFun Pi Servo pHAT v2 | Controls the servo motors through the Raspberry Pi. |
@@ -223,7 +223,7 @@ The following sketches and notes document our original design exploration before
 
 
 <p align="center">
-  <img src="final_project/initial%20idea%20sketch.jpg" width="600">
+  <img src="./initial.jpg" width="600">
   <br>
   <em>Figure 1. Concept sketch of Sunny.</em>
 </p>
@@ -232,7 +232,7 @@ The following sketches and notes document our original design exploration before
 **Hardware and Component Layout**
 
 <p align="center">
-  <img src="final_project/Hardware%20sketch.jpg" width="600">
+  <img src="./Hardware%20sketch.jpg" width="600">
   <br>
   <em>Figure 2. Hardware and component layout of Sunny.</em>
 </p>
@@ -242,7 +242,7 @@ The following sketches and notes document our original design exploration before
 
 
 <p align="center">
-  <img src="final_project/servo%20movement%20sketch.jpg" width="600">
+  <img src="./servo%20movement%20sketch.jpg" width="600">
   <br>
   <em>Figure 3. Servo movement sketch illustrating Sunny's pan and tilt mechanisms.</em>
 </p>
@@ -277,10 +277,11 @@ The initial prototype could:
 This prototype helped us confirm that camera input could control physical movement in real time.
 
 
-**[Insert photo of the first Raspberry Pi, camera, and servo prototype here]**
+![Sunny First version](first1.JPG)
+![Sunny First version](first2.JPG)
 
 
-**[Insert early face-tracking demonstration video here]**
+early face-tracking demonstration video: https://drive.google.com/file/d/1bL7aRKX7XwEF9L9P6i2K4AtPQKSAtLiV/view?usp=sharing
 
 
 ### 4.2 First Voice Interaction Prototype
@@ -329,10 +330,8 @@ We also developed a voice interaction loop:
 These two loops became the foundation of Sunny's final integrated system.
 
 
-**[Insert functional check-off date, evidence, and outcome here]**
+[Watch Sunny's Functional Check-off Video](https://drive.google.com/file/d/1uSN-nadb_1E_X4hMEHWbaO0G_Z36IzQR/view?usp=sharing)
 
-
----
 ---
 
 
@@ -562,12 +561,6 @@ The final system combined computer vision, movement, voice interaction, gesture 
 | Conversation Ending | Less explicit session control | Dedicated goodbye behavior |
 | Physical Design | Exposed hardware prototype | Sunflower-shaped interactive companion |
 
-
-**[Insert before-and-after prototype photos here]**
-
-
-**[Insert development screenshots or relevant GitHub commit links here]**
-
 ---
 
 
@@ -673,20 +666,20 @@ The USB speaker plays Sunny's greetings and AI-generated responses.
 
 
 <p align="center">
-  <img src="final_project/final%20hardware%20wiring%20diagram.png" width="600">
+  <img src="./final%20hardware%20wiring%20diagram.png" width="600">
   <br>
   <em>Final hardware wiring diagram of Sunny, illustrating the connections between the Raspberry Pi, servo controller, webcam, speaker, and two servo motors.</em>
 </p>
 
 <p align="center">
-  <img src="final_project/internal%20components.jpg" width="600">
+  <img src="./internal%20components.jpg" width="600">
   <br>
   <em>Internal hardware assembly of Sunny, showing the electronic components and custom 3D-printed servo mounting structure.</em>
 </p>
 
 
 <p align="center">
-  <img src="final_project/final%20device.jpg" width="600">
+  <img src="./final%20device.jpg" width="600">
   <br>
   <em>Final assembled Sunny prototype — an interactive AI-powered sunflower companion.</em>
 </p>
@@ -873,95 +866,156 @@ Speaker Output
 
 ### 8.1 Testing Objective and Plan
 
-The goal of our user testing was to evaluate whether Sunny's interactions were intuitive, engaging, and natural.
+The goal of our user testing was to evaluate how real people interact with Sunny and whether its behaviors feel natural, intuitive, and engaging.
 
-We invited participants to interact with Sunny without explaining all of its functions in advance. We focused on the following interactions:
+Although we had already tested Sunny's individual technical functions, we wanted to understand how people would respond to the complete interactive system.
 
-- Approaching Sunny and observing its waking and face-tracking behaviors.
-- Waving at Sunny to trigger a greeting.
-- Initiating a voice conversation and asking follow-up questions.
-- Observing Sunny's spontaneous comments and reactions to silence.
-- Exploring Sunny's personality and overall interaction experience.
+We focused on five main questions:
 
-**Testing Date:** December 1–6, 2026
+1. Can users understand Sunny's face-tracking and waking behaviors?
+2. Can users naturally interact with Sunny through hand gestures?
+3. Can users start and maintain a voice conversation?
+4. Do Sunny's spontaneous comments and silence reactions make the interaction more engaging?
+5. What technical problems or usability issues do users experience?
 
-**Testing Location:** Tata Innovation Center and a residential setting
+We invited participants to interact with Sunny without explaining all its functions in advance. We observed their interactions and collected feedback afterward.
 
-**Participants:** 3 participants
+**Testing Procedure**
 
-### 8.2 User Testing Photos
+| Task | User Action | What We Evaluated |
+|---|---|---|
+| 1. Face Tracking | Approach Sunny and move left and right. | Whether Sunny detects and follows the user. |
+| 2. Gesture Interaction | Wave at Sunny. | Whether the gesture is recognized and the greeting feels intuitive. |
+| 3. Voice Interaction | Say "Hey" and ask Sunny a question. | Whether Sunny can recognize speech and respond appropriately. |
+| 4. Continuous Conversation | Ask follow-up questions. | Whether the conversation feels natural without repeating the wake word. |
+| 5. Proactive Interaction | Pause during the conversation. | How users react to Sunny's spontaneous comments and silence reminders. |
+| 6. Overall Experience | Interact freely with Sunny. | Whether Sunny feels friendly, engaging, and easy to use. |
 
-### 8.2 User Testing Photos
+### 8.2 Testing Participants and Documentation
+
+We conducted user testing with three real participants in different environments.
+
+- **Testing Date:** December 1–6, 2026
+- **Testing Locations:** Tata Innovation Center and a residential setting
+- **Number of Participants:** 3
+- **Testing Method:** In-person interaction, observation, and participant feedback
+
+These sessions allowed us to evaluate Sunny beyond our own development environment.
+
+**User Testing Photos**
 
 <p align="center">
-  <img src="final_project/p1.jpg" width="30%">
-  <img src="final_project/p2.jpg" width="30%">
-  <img src="final_project/p3.jpg" width="30%">
-  <br>
-  <em>Three participants interacting with Sunny during user testing.</em>
+  <img src="./p1.jpg" width="30%">
+  <img src="./p2.jpg" width="30%">
+  <img src="./p3.jpg" width="30%">
+</p>
+
+<p align="center">
+  <em>Figure: Three participants interacting with Sunny during user testing.</em>
 </p>
 
 ### 8.3 Observations and User Feedback
 
-| Interaction | Observations and Evaluation |
+The participants provided feedback on different aspects of Sunny, including physical movement, gesture recognition, voice interaction, and personality.
+
+| Interaction | Participant Feedback and Findings |
 |---|---|
-| Face tracking and movement | Sunny's ability to follow a person's face provides immediate physical feedback. |
-| Gesture recognition | Waving provides an additional way to initiate interaction without relying entirely on voice commands. |
-| Voice interaction | Continuous conversation allows users to ask follow-up questions without repeatedly using the wake word. Background noise remains a challenge for speech recognition. |
-| Personality and spontaneous behaviors | Spontaneous comments and reactions to silence are designed to make Sunny feel more expressive and less like a conventional voice assistant. |
-| Overall experience | The combination of physical movement, conversation, and personality supports the experience of interacting with a companion rather than simply operating a device. |
+| **Face Tracking** | A participant found Sunny's ability to follow their movement engaging and felt that it made the sunflower appear more lifelike. |
+| **Gesture Recognition** | A participant described the waving interaction as cute and intuitive, suggesting that hand gestures were an understandable way to communicate with Sunny. |
+| **Voice Interaction** | A participant reported difficulty getting Sunny to hear them in the presence of background noise. This highlighted microphone sensitivity and environmental noise as important limitations. |
+| **Spontaneous Interaction** | A participant enjoyed Sunny's ability to initiate conversations and react to silence, which made the device feel more like a companion. |
+| **Overall Experience** | Feedback suggested that combining movement, voice, and personality helped Sunny feel more expressive than a traditional voice assistant. |
 
-**Paraphrased Participant Feedback**
+**Participant Feedback**
 
-> I like how Sunny follows me when I move around. It makes the sunflower feel alive rather than just being a decoration.
->
-> — Participant 1
+**Participant 1 — Physical Movement**
 
-> The waving interaction is really cute and intuitive. However, sometimes Sunny has difficulty hearing me when there is background noise.
->
-> — Participant 2
+The participant liked how Sunny followed their movement. They felt that the physical response made the sunflower seem more alive instead of being just a decoration.
 
-> I think Sunny has an interesting personality. I especially like how it starts talking on its own and asks me why I stopped talking. It feels more like a little companion.
->
-> — Participant 3
+**Participant 2 — Gesture and Voice Interaction**
 
-### 8.4 Design Improvements and Reflection
+The participant found the waving interaction cute and intuitive. However, they also noticed that Sunny sometimes had difficulty hearing speech when background noise was present.
 
-Throughout the development and testing process, we made several improvements to Sunny's interaction design.
+**Participant 3 — Personality and Proactive Interaction**
 
-| Design Limitation | Design Improvement |
+The participant enjoyed Sunny's personality, especially its spontaneous comments and reactions to silence. They felt that these behaviors made Sunny seem more like a small companion.
+
+*The feedback above is paraphrased from participant comments rather than presented as verbatim quotations.*
+
+### 8.4 Evaluation and Design Implications
+
+The user testing helped us identify both strengths and limitations of Sunny's interaction design.
+
+**What Worked Well**
+
+**1. Physical Movement Made the Interaction More Engaging**
+
+Face tracking provided visible feedback when a person moved around Sunny. Participant feedback suggested that this movement helped communicate attention and made the device feel more lifelike.
+
+**2. Gestures Provided an Intuitive Interaction Method**
+
+The waving feature allowed users to communicate with Sunny without relying only on voice commands. Positive feedback suggested that this interaction was easy to understand and matched Sunny's friendly character.
+
+**3. Personality Made Sunny Feel More Like a Companion**
+
+Sunny's spontaneous comments and silence reactions added personality beyond traditional question-and-answer interactions. One participant particularly enjoyed these proactive behaviors.
+
+**What Needs Improvement**
+
+**1. Voice Recognition in Noisy Environments**
+
+Background noise sometimes made it difficult for Sunny to recognize speech. This showed that audio input reliability is important for creating a smooth user experience.
+
+**2. Consistency of Interaction**
+
+Although individual features worked during development, the complete experience depended on recognition accuracy, response timing, and the coordination of different components.
+
+These factors remain important areas for further improvement.
+
+### 8.5 Iterative Design and Next Steps
+
+Throughout the project, we made several technical improvements based on prototype testing and development observations.
+
+| Earlier Limitation | Improvement During Development |
 |---|---|
-| Inconsistent speech recognition | Improved the audio input and speech recognition pipeline. |
-| Limited conversational continuity | Enabled follow-up conversations without requiring users to repeat the wake word. |
-| Limited ways to initiate interaction | Added wave recognition as an alternative to voice-based interaction. |
-| Passive behavior when users were not speaking | Introduced spontaneous comments and prompts during periods of silence. |
+| Local speech recognition struggled with longer questions. | Combined Vosk wake-word detection with OpenAI speech-to-text. |
+| Users needed to repeat the wake word for follow-up questions. | Introduced continuous conversation and short-term memory. |
+| Sunny had limited nonverbal interaction. | Added MediaPipe hand gesture recognition. |
+| Hand movements sometimes interfered with face detection. | Refined gesture handling and recognition timing. |
+| Sunny felt passive between user commands. | Added spontaneous comments and silence reactions. |
 
-**Reflection**
+Our later testing with participants helped us evaluate these design choices and identify areas that still need work.
 
-Through the development and testing process, we learned that creating an engaging interactive companion requires more than implementing individual technical functions. The timing of responses, physical movements, and personality all contribute to the overall interaction experience.
+**Improvements Informed by User Feedback**
 
-We also recognized that environmental conditions, particularly background noise, can affect the reliability of voice interaction. In future iterations, we would further improve speech recognition in noisy environments and refine the timing of Sunny's spontaneous behaviors to make interactions feel more natural.
+| User Testing Finding | Proposed Improvement |
+|---|---|
+| Background noise made speech recognition less reliable. | Improve microphone input, noise handling, and voice activity detection. |
+| Users responded positively to physical face tracking. | Further refine servo movement to make head tracking smoother. |
+| Users enjoyed spontaneous and playful interactions. | Continue developing context-aware responses while avoiding unnecessary interruptions. |
+| Gesture interaction was intuitive. | Improve gesture recognition consistency across different hand positions and lighting conditions. |
+
+These are future improvement directions identified from the evaluation, rather than changes we claim to have completed after testing.
+
+### 8.6 User Testing Reflection
+
+User testing helped us understand that a technically functional device does not always provide a smooth user experience.
+
+For example, Sunny could recognize speech and generate AI responses, but background noise could still interrupt the conversation. This showed us that reliability in real environments matters as much as implementing the feature itself.
+
+We also learned that small behaviors can have a strong effect on how users perceive an interactive device. Face tracking helped Sunny appear more attentive, while waving and spontaneous comments made the interaction feel more personal.
+
+The participants' feedback supported our decision to focus on natural interaction and personality instead of adding more unrelated features.
+
+Overall, testing with real users helped us evaluate Sunny from the user's perspective rather than only from a technical perspective. In future development, we would prioritize more reliable speech recognition, smoother interaction timing, and additional rounds of user testing.
 
 ---
 
-
 ## 9. Code Archive & Reproduction Guide
 
-This section provides the source code, 3D printing files, and assembly instructions needed to reproduce Sunny.
+[Sunny Source Code](https://github.com/manrongm/Interactive-Lab-Hub/tree/finalproject/final_project)
 
-### 9.1 GitHub Repository
-
-**GitHub:** [WenqingPan-Lucy / Interactive-Lab-Hub](https://github.com/WenqingPan-Lucy/Interactive-Lab-Hub/tree/WenqingPan_Lab)
-
-**Project Directory:** [final_project/](https://github.com/WenqingPan-Lucy/Interactive-Lab-Hub/tree/WenqingPan_Lab/final_project)
-
-**Branch:** `WenqingPan_Lab`
-
-**Project Documentation:** [FinalProject.md](https://github.com/WenqingPan-Lucy/Interactive-Lab-Hub/blob/WenqingPan_Lab/FinalProject.md)
-
-All source code, fabrication files, and supporting documentation are archived in the GitHub repository.
-
-### 9.2 Source Code Archive
+### 9.1 Source Code Archive
 
 **Final Implementation**
 
@@ -991,14 +1045,14 @@ All source code, fabrication files, and supporting documentation are archived in
 
 These files document both the final implementation and the technical development process.
 
-### 9.3 3D Models and Fabrication
+### 9.2 3D Models and Fabrication
 
 Sunny's physical structure was designed using Fusion 360, and the models were prepared for 3D printing using Bambu Studio.
 
 The physical structure consists of three main 3D-printed components: the flowerpot base, the flowerpot top, and the internal servo support.
 
 <p align="center">
-  <img src="final_project/3D.png" width="600">
+  <img src="./3D.png" width="600">
   <br>
   <em>3D models of Sunny's physical components.</em>
 </p>
@@ -1014,7 +1068,7 @@ The physical structure consists of three main 3D-printed components: the flowerp
 These files can be used to reproduce Sunny's custom physical structure. Review the printer compatibility and printing settings before fabrication.
 
 
-### 9.4 Software Setup
+### 9.3 Software Setup
 
 
 The project was developed on a Raspberry Pi 5 using Python.
@@ -1026,10 +1080,9 @@ The project was developed on a Raspberry Pi 5 using Python.
 ```bash
 git clone https://github.com/manrongm/Interactive-Lab-Hub.git
 cd Interactive-Lab-Hub
-git checkout Fall2026
+git checkout finalproject
 cd final_project
 ```
-
 
 **Step 2 — Create a Python Virtual Environment**
 
@@ -1126,7 +1179,7 @@ SUNNY_SILENCE_SECONDS=5 SUNNY_VOICE_THRESHOLD=300 python -u sunny_final.py --dem
 This starts the integrated demo version of Sunny.
 
 
-### 9.5 Important Configuration Notes
+### 9.4 Important Configuration Notes
 
 
 - The microphone card number may change depending on connected USB devices.
@@ -1302,11 +1355,13 @@ Sunny was developed collaboratively, with each team member focusing on different
 
 | Team Member | Contributions |
 |---|---|
-| Wenqing Pan | Raspberry Pi hardware, webcam integration, face tracking, servo movement, 3D modeling, and physical assembly. |
-| Mandy Mao | Speech recognition, AI conversation, text-to-speech, gesture recognition, and personality design. |
-| Both Members | Project planning, interaction design, system integration, user testing, iterative improvements, final presentation, and documentation. |
+| **Mandy Mao** | Developed and debugged all Python code. Configured the Raspberry Pi and integrated the webcam, microphone, speaker, and servo motors. Implemented face detection and tracking, pan and tilt control, hand gesture recognition, speech recognition, AI conversation, text-to-speech, conversation memory, and proactive interactions. Integrated and tested the complete hardware-software system. |
+| **Wenqing Pan** | Worked on the physical construction of Sunny, including preparing and 3D printing the flowerpot and structural components, creating the sunflower decoration, and assembling the physical appearance of the final device. |
+| Both Members | Project planning, user testing, final presentation, and documentation. |
 
 ---
+<details>
+<summary><b>Appendix — Final Project Assignment Requirements</b></summary>
 
 ## Description
 
@@ -1379,3 +1434,5 @@ You can and are not required to work in teams. Be clear in documentation who con
 [**RailReady**](https://github.com/KarlVM12/Interactive-Lab-Hub/tree/Fall2025/FinalProject) (Karl Muller) — Helps commuters prepare for their transit journey with real-time status, reminders, and departure alerts. ([video](https://drive.google.com/file/d/1BOdsJX5ugSePaEptHgJ0PKAaXFxyf3lU/view?usp=sharing))
 
 [Here is a list of good final projects from previous classes.](https://github.com/FAR-Lab/Developing-and-Designing-Interactive-Devices/wiki/Previous-Final-Projects)
+
+</details>
