@@ -337,13 +337,12 @@ These two loops became the foundation of Sunny's final integrated system.
 
 ## 5. Design Iterations
 
-
 During development, we revised Sunny's recognition, voice, interaction flow, personality, and physical design.
 
 
 Our goal was not only to add more features, but also to improve the overall interaction experience.
 
-
+<a id="iteration-1-speech"></a>
 ### Iteration 1 — Improving Speech Recognition
 
 
@@ -481,7 +480,7 @@ We also adjusted gesture timing and cooldown behavior to reduce repeated or unwa
 
 **Relevant Code:** `gesturetest.py`, `sunny_social_wavefix.py`
 
-
+<a id="iteration-5-personality"></a>
 ### Iteration 5 — Developing Sunny's Personality
 
 
@@ -546,6 +545,30 @@ We also adjusted microphone sensitivity, conversation timing, gesture cooldowns,
 
 The final system combined computer vision, movement, voice interaction, gesture recognition, and personality into one interactive device.
 
+### Iteration 7 — Refining the Physical Design
+
+**Initial Design**
+
+The initial prototype used a simple paper sunflower and a 3D-printed flowerpot base to test the basic movement and interaction.
+
+**Problem**
+
+The original paper sunflower was too small and looked disproportionate to the flowerpot base. Additionally, the opening in the base was too small, and there was no dedicated opening for the power cables to pass through.
+
+**Improvement**
+
+We replaced the paper sunflower with a larger fabric sunflower and redesigned the custom physical enclosure using Fusion 360 and 3D printing.
+
+The flowerpot base, top cover, and internal servo support were redesigned to better accommodate the electronic components and mechanical movement. We also enlarged the opening and added a dedicated opening for the power cables.
+
+**Reasoning**
+
+We wanted Sunny to feel like a friendly desk companion rather than an exposed electronic prototype. The physical design needed to balance visual appearance, hardware accessibility, and mechanical functionality.
+
+**Result**
+
+The final physical design created a more visually balanced sunflower-shaped companion, with improved hardware integration, better cable management, and a more cohesive appearance.
+
 
 ### Summary of Design Changes
 
@@ -559,7 +582,10 @@ The final system combined computer vision, movement, voice interaction, gesture 
 | Personality | Mostly reactive | Proactive comments and playful responses |
 | Silence | No special behavior | Context-aware silence reactions |
 | Conversation Ending | Less explicit session control | Dedicated goodbye behavior |
-| Physical Design | Exposed hardware prototype | Sunflower-shaped interactive companion |
+| Physical Appearance | Small paper sunflower disproportionate to the base | Larger fabric sunflower with more balanced proportions |
+| Structural Design | Initial 3D-printed flowerpot with limited internal space and a small opening | Redesigned flowerpot base, top cover, and internal servo support |
+| Cable Management | No dedicated opening for power cables | Dedicated cable opening for easier power connection |
+
 
 ---
 
@@ -914,33 +940,43 @@ These sessions allowed us to evaluate Sunny beyond our own development environme
   <em>Figure: Three participants interacting with Sunny during user testing.</em>
 </p>
 
+[Watch user testing video](https://drive.google.com/file/d/1YL1IRGv6uI9OvboEHbTEQYrSZczPUiFG/view?usp=sharing)
+
 ### 8.3 Observations and User Feedback
 
-The participants provided feedback on different aspects of Sunny, including physical movement, gesture recognition, voice interaction, and personality.
+During testing, participants provided feedback on Sunny's physical movements, voice interaction, and personality. Their comments helped us identify which interactions were engaging and which areas needed improvement.
 
-| Interaction | Participant Feedback and Findings |
-|---|---|
-| **Face Tracking** | A participant found Sunny's ability to follow their movement engaging and felt that it made the sunflower appear more lifelike. |
-| **Gesture Recognition** | A participant described the waving interaction as cute and intuitive, suggesting that hand gestures were an understandable way to communicate with Sunny. |
-| **Voice Interaction** | A participant reported difficulty getting Sunny to hear them in the presence of background noise. This highlighted microphone sensitivity and environmental noise as important limitations. |
-| **Spontaneous Interaction** | A participant enjoyed Sunny's ability to initiate conversations and react to silence, which made the device feel more like a companion. |
-| **Overall Experience** | Feedback suggested that combining movement, voice, and personality helped Sunny feel more expressive than a traditional voice assistant. |
+| Participant | Feedback | Design Response |
+|---|---|---|
+| **Participant 1** | The participant enjoyed how Sunny followed their movements and felt that the physical interaction made the sunflower more lifelike. | This positive feedback supported our decision to keep face tracking as a core interaction feature. |
+| **Participant 2** | The participant liked the waving interaction but noticed that Sunny sometimes had difficulty understanding speech in noisy environments. | We identified microphone sensitivity and background noise as areas for future improvement. |
+| **Participant 3** | During an earlier prototype test, the participant suggested that Sunny should have more personality and occasionally talk on its own instead of only responding to questions. | We developed spontaneous comments, playful silence reactions, and a more expressive personality. See [Iteration 5 — Developing Sunny's Personality](#iteration-5-personality). |
 
-**Participant Feedback**
+**Participant Feedback and Design Insights**
 
 **Participant 1 — Physical Movement**
 
-The participant liked how Sunny followed their movement. They felt that the physical response made the sunflower seem more alive instead of being just a decoration.
+The participant enjoyed how Sunny turned toward them when they moved. They felt that the movement made Sunny seem more alive rather than just being a decoration.
+
+This feedback showed us that physical movement was an important part of Sunny's personality and overall interaction experience.
 
 **Participant 2 — Gesture and Voice Interaction**
 
-The participant found the waving interaction cute and intuitive. However, they also noticed that Sunny sometimes had difficulty hearing speech when background noise was present.
+The participant found the waving feature cute and intuitive. However, they also noticed that Sunny sometimes struggled to recognize speech when background noise was present.
+
+This feedback highlighted the importance of reliable voice input. Our earlier speech-recognition development is documented in [Iteration 1 — Improving Speech Recognition](#iteration-1-speech), while noise sensitivity remains an area for future improvement.
 
 **Participant 3 — Personality and Proactive Interaction**
 
-The participant enjoyed Sunny's personality, especially its spontaneous comments and reactions to silence. They felt that these behaviors made Sunny seem more like a small companion.
+The participant suggested that Sunny should feel less like a traditional assistant and more like a companion with its own personality. They wanted Sunny to occasionally initiate conversations, make playful comments, and react naturally even when the user was not asking a question.
+
+This feedback motivated us to further develop Sunny's personality and introduce proactive interactions.
+
+As described in [Iteration 5 — Developing Sunny's Personality](#iteration-5-personality), we implemented spontaneous talking, playful reactions to silence, and context-aware conversational responses.
 
 *The feedback above is paraphrased from participant comments rather than presented as verbatim quotations.*
+
+---
 
 ### 8.4 Evaluation and Design Implications
 
@@ -972,30 +1008,33 @@ Although individual features worked during development, the complete experience 
 
 These factors remain important areas for further improvement.
 
-### 8.5 Iterative Design and Next Steps
+---
 
-Throughout the project, we made several technical improvements based on prototype testing and development observations.
+### 8.5 Iterative Design and Response to Feedback
 
-| Earlier Limitation | Improvement During Development |
-|---|---|
-| Local speech recognition struggled with longer questions. | Combined Vosk wake-word detection with OpenAI speech-to-text. |
-| Users needed to repeat the wake word for follow-up questions. | Introduced continuous conversation and short-term memory. |
-| Sunny had limited nonverbal interaction. | Added MediaPipe hand gesture recognition. |
-| Hand movements sometimes interfered with face detection. | Refined gesture handling and recognition timing. |
-| Sunny felt passive between user commands. | Added spontaneous comments and silence reactions. |
+User feedback and prototype testing played an important role in shaping Sunny's interaction design.
 
-Our later testing with participants helped us evaluate these design choices and identify areas that still need work.
+Rather than focusing only on whether individual features worked, we considered how the complete interaction felt from a user's perspective.
 
-**Improvements Informed by User Feedback**
+**Feedback-Driven Design Decisions**
 
-| User Testing Finding | Proposed Improvement |
-|---|---|
-| Background noise made speech recognition less reliable. | Improve microphone input, noise handling, and voice activity detection. |
-| Users responded positively to physical face tracking. | Further refine servo movement to make head tracking smoother. |
-| Users enjoyed spontaneous and playful interactions. | Continue developing context-aware responses while avoiding unnecessary interruptions. |
-| Gesture interaction was intuitive. | Improve gesture recognition consistency across different hand positions and lighting conditions. |
+| Feedback or Observation | Design Decision | Related Iteration |
+|---|---|---|
+| A participant wanted Sunny to initiate conversations and show more personality. | We added spontaneous comments, playful silence reactions, and a more expressive conversational personality. | [Iteration 5 — Personality](#iteration-5-personality) |
+| A participant found face tracking engaging and lifelike. | We retained face tracking as a central part of Sunny's interactive behavior. | Section 4.1 — First Hardware Prototype |
+| A participant experienced difficulty with speech recognition in noisy environments. | We identified microphone sensitivity and noise handling as priorities for future development. | [Iteration 1 — Speech Recognition](#iteration-1-speech) and Section 11.3 — Future Improvements |
 
-These are future improvement directions identified from the evaluation, rather than changes we claim to have completed after testing.
+**Additional Improvements During Development**
+
+We also made several improvements through our own prototype testing, including continuous conversation, gesture recognition, and better system coordination. These changes are described in detail in Section 5 — Design Iterations.
+
+The user testing helped us evaluate these design decisions and understand which improvements had the greatest impact on the interaction experience.
+
+**Further Improvements**
+
+Based on the remaining issues identified during testing, we would prioritize improving microphone input, reducing response delays, and making interactions more consistent across different environments.
+
+---
 
 ### 8.6 User Testing Reflection
 
@@ -1068,14 +1107,31 @@ The physical structure consists of three main 3D-printed components: the flowerp
 These files can be used to reproduce Sunny's custom physical structure. Review the printer compatibility and printing settings before fabrication.
 
 
-### 9.3 Software Setup
+### 9.3 Software Setup and Reproduction Guide
 
+This section explains how to set up the Raspberry Pi environment, install the required software, configure the hardware, and run Sunny.
 
-The project was developed on a Raspberry Pi 5 using Python.
+The instructions are based on the final Sunny implementation.
 
+#### Tested Development Environment
 
-**Step 1 — Clone the Repository**
+| Component | Configuration |
+|---|---|
+| Main Computer | Raspberry Pi 5 |
+| Operating System | Raspberry Pi OS, based on Debian 12 (Bookworm) |
+| Python Version | Python 3.11 |
+| Servo Controller | SparkFun Pi Servo pHAT v2 |
+| Servo Communication | I²C |
+| Camera | USB 1080p Webcam |
+| Microphone | USB Webcam Microphone |
+| Speaker | USB Audio Speaker |
+| Speech Recognition | Vosk and OpenAI Speech-to-Text |
+| Gesture Recognition | MediaPipe |
+| Voice Output | OpenAI Text-to-Speech, with eSpeak fallback |
 
+**Step 1 — Clone the GitHub Repository**
+
+Clone the project and switch to the branch containing Sunny's final implementation.
 
 ```bash
 git clone https://github.com/manrongm/Interactive-Lab-Hub.git
@@ -1084,100 +1140,354 @@ git checkout finalproject
 cd final_project
 ```
 
-**Step 2 — Create a Python Virtual Environment**
+**Step 2 — Install System Dependencies**
 
+Update the Raspberry Pi and install the system packages required for camera detection, audio processing, and I²C communication.
+
+```bash
+sudo apt update
+sudo apt install -y python3-venv python3-pip i2c-tools alsa-utils pipewire-bin espeak-ng opencv-data curl unzip
+```
+
+These packages provide:
+
+- `python3-venv`: Python virtual environments.
+- `i2c-tools`: Communication diagnostics for the servo controller.
+- `alsa-utils`: Microphone recording through `arecord`.
+- `pipewire-bin`: Audio playback through `pw-play`.
+- `espeak-ng`: Backup text-to-speech.
+- `opencv-data`: Haar Cascade files used for face detection.
+- `curl` and `unzip`: Model downloading and extraction.
+
+The face detector requires the following file:
+
+```text
+/usr/share/opencv4/haarcascades/haarcascade_frontalface_default.xml
+```
+
+Confirm that it exists:
+
+```bash
+ls /usr/share/opencv4/haarcascades/haarcascade_frontalface_default.xml
+```
+
+**Step 3 — Enable I²C and Verify the Servo Controller**
+
+Sunny communicates with the SparkFun Pi Servo pHAT through I²C.
+
+Enable I²C through the Raspberry Pi configuration tool:
+
+```bash
+sudo raspi-config
+```
+
+Navigate to:
+
+```text
+Interface Options → I2C → Enable
+```
+
+If prompted, reboot the Raspberry Pi.
+
+After connecting the servo controller, verify that the Raspberry Pi can detect it:
+
+```bash
+sudo i2cdetect -y 1
+```
+
+The SparkFun Servo pHAT should appear at I²C address `0x40`.
+
+Sunny uses two servo channels:
+
+| Channel | Function |
+|---|---|
+| 0 | Horizontal pan — follows the user's face |
+| 1 | Vertical tilt — waking and resting movement |
+
+The current implementation uses these configured angles:
+
+| Parameter | Value |
+|---|---|
+| Pan Center | 90° |
+| Pan Minimum | 40° |
+| Pan Maximum | 180° |
+| Active Tilt | 90° |
+| Resting Tilt | 150° |
+
+These angles are defined in `sunny_wave.py`. Adjust them if the mechanical construction differs.
+
+**Important:** Verify servo power connections and movement limits before running the system. Do not force the servos beyond the physical limits of the sunflower structure.
+
+For board assembly and wiring instructions, see the [SparkFun Pi Servo pHAT v2 Hookup Guide](https://learn.sparkfun.com/tutorials/pi-servo-phat-v2-hookup-guide/).
+
+**Step 4 — Create a Python Virtual Environment**
+
+Create and activate a virtual environment inside the project folder.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-
-**Step 3 — Install Python Dependencies**
-
+Upgrade pip:
 
 ```bash
-python -m pip install openai python-dotenv vosk opencv-python mediapipe
+python -m pip install --upgrade pip
 ```
 
+**Step 5 — Install Python Dependencies**
 
-Install the compatible SparkFun Pi Servo pHAT Python driver separately.
+Install the main Python packages:
 
+```bash
+python -m pip install openai python-dotenv vosk opencv-python mediapipe sparkfun-pi-servo-hat
+```
 
-The Raspberry Pi also needs the audio utilities used by the project, including `arecord`, `pw-play`, and fallback speech synthesis.
+These packages provide:
 
+| Package | Purpose |
+|---|---|
+| `openai` | Speech transcription, AI conversation, and voice synthesis |
+| `python-dotenv` | Loading the OpenAI API key from `.env` |
+| `vosk` | Local wake-word recognition |
+| `opencv-python` | Camera input and face detection |
+| `mediapipe` | Hand gesture recognition |
+| `sparkfun-pi-servo-hat` | Servo control using the SparkFun Pi Servo pHAT |
 
-**Step 4 — Prepare the AI Models**
+The SparkFun library provides the `pi_servo_hat` Python module used in Sunny's source code.
 
+To verify the imports, run:
 
-Download the Vosk small English model and extract it into the project directory:
+```bash
+python -c "import cv2, mediapipe, vosk, openai, dotenv, pi_servo_hat; print('Python dependencies imported successfully')"
+```
 
+For reproducibility, the tested Python environment can also be exported to a `requirements.txt` file:
+
+```bash
+python -m pip freeze > requirements.txt
+```
+
+After reviewing and committing the verified requirements file, future installations can use:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+**Step 6 — Download the Vosk Speech Recognition Model**
+
+Sunny uses the lightweight Vosk English model for wake-word recognition.
+
+Download the official model:
+
+```bash
+curl -fL -o vosk-model-small-en-us-0.15.zip https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+```
+
+Extract the model:
+
+```bash
+unzip vosk-model-small-en-us-0.15.zip
+```
+
+The folder should be located at:
 
 ```text
 final_project/
-   vosk-model-small-en-us-0.15/
+    vosk-model-small-en-us-0.15/
 ```
 
+The model must remain in this location because `sunny_wave.py` loads it using the project directory.
 
-Download the MediaPipe gesture recognizer model and save it as:
+Official Vosk models: https://alphacephei.com/vosk/models
 
+**Step 7 — Download the MediaPipe Gesture Recognition Model**
+
+Sunny uses MediaPipe to detect open-palm and waving gestures.
+
+Download the model:
+
+```bash
+curl -fL -o gesture_recognizer.task https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task
+```
+
+Save it directly inside `final_project/`.
+
+The expected file structure is:
 
 ```text
 final_project/
-   gesture_recognizer.task
+    sunny_final.py
+    sunny_wave.py
+    sunny_stt.py
+    sunny_tts.py
+    sunny_social_fixed.py
+    sunny_social_wavefix.py
+    gesturetest.py
+    ai_service.py
+    gesture_recognizer.task
+    vosk-model-small-en-us-0.15/
 ```
 
+The MediaPipe model is used for recognizing hand gestures through the same webcam used for face tracking.
 
-These large model files are not required to be committed to GitHub. They can be downloaded separately.
+Official MediaPipe documentation: https://developers.google.com/edge/mediapipe/solutions/vision/gesture_recognizer
 
+**Step 8 — Configure the OpenAI API Key**
 
-**Step 5 — Configure the OpenAI API Key**
+Sunny uses the OpenAI API for speech transcription, conversational responses, and voice synthesis.
 
+Create a `.env` file inside `final_project/`:
 
-Create a `.env` file in the project directory:
+```bash
+nano .env
+```
 
+Add:
 
 ```dotenv
 OPENAI_API_KEY=your_api_key_here
 ```
 
+Replace `your_api_key_here` with a valid OpenAI API key.
 
-Do not upload the actual `.env` file or API key to GitHub.
+Save and close the file.
 
+The project loads this key using `python-dotenv`.
 
-**Step 6 — Confirm Audio Devices**
+**Security Note:** Never commit `.env` or your actual API key to a public GitHub repository. Add `.env` to `.gitignore`.
 
+**Step 9 — Configure the Microphone and Speaker**
 
-Check available recording and playback devices:
+Connect the webcam and USB speaker to the Raspberry Pi.
 
+Check the available recording devices:
 
 ```bash
 arecord -l
+```
+
+Check the playback devices:
+
+```bash
 aplay -l
 ```
 
+Sunny currently defines the microphone device in `sunny_wave.py`:
 
-Update the microphone device configuration in the appropriate Python module if the device number differs.
+```python
+micdevice = "plughw:2,0"
+```
 
+This is the microphone configuration used during development.
 
-**Step 7 — Run the Logic Tests**
+If your webcam microphone has a different card number, update this value accordingly.
 
+For example, if the microphone appears as Card 1:
+
+```python
+micdevice = "plughw:1,0"
+```
+
+Test the microphone before launching Sunny. The following example assumes the microphone is Card 2:
+
+```bash
+arecord -D plughw:2,0 -f S16_LE -r 16000 -c 1 -d 5 /tmp/sunny_mic_test.wav
+```
+
+Play back the recording:
+
+```bash
+pw-play /tmp/sunny_mic_test.wav
+```
+
+Sunny uses 16 kHz mono audio for its speech recognition pipeline.
+
+The speaker should also be configured as the appropriate audio output device in Raspberry Pi OS.
+
+**Step 10 — Verify the Components**
+
+Before running the complete system, verify that the required hardware and software are available.
+
+Check the webcam:
+
+```bash
+ls /dev/video*
+```
+
+Check the servo controller:
+
+```bash
+sudo i2cdetect -y 1
+```
+
+Check the downloaded AI model files:
+
+```bash
+ls gesture_recognizer.task
+ls vosk-model-small-en-us-0.15
+```
+
+To test hand gesture recognition separately, stop the main Sunny program and run:
+
+```bash
+python gesturetest.py
+```
+
+The camera should not be used by multiple Sunny processes at the same time.
+
+**Step 11 — Run the Software Self-Test**
+
+Sunny includes logic-only tests for conversation control and goodbye detection.
+
+Run:
 
 ```bash
 python sunny_final.py --selftest
 ```
 
+These tests verify software behavior without requiring a live hardware demonstration.
 
-**Step 8 — Run Sunny**
+**Step 12 — Run the Final Sunny System**
 
+Start Sunny with the final demonstration configuration:
 
 ```bash
 SUNNY_SILENCE_SECONDS=5 SUNNY_VOICE_THRESHOLD=300 python -u sunny_final.py --demo
 ```
 
+The configuration sets:
 
-This starts the integrated demo version of Sunny.
+- `SUNNY_SILENCE_SECONDS=5`: Sunny may react after approximately five seconds of conversational silence.
+- `SUNNY_VOICE_THRESHOLD=300`: Voice detection sensitivity for continuous conversation.
+- `--demo`: Enables the integrated demonstration mode with proactive interaction.
 
+During the demonstration, Sunny can:
+
+1. Detect a nearby user and raise its head.
+2. Track the user's face.
+3. Initiate spontaneous conversation.
+4. Recognize an open-palm or waving gesture.
+5. Respond to spoken questions using AI.
+6. Maintain a continuous conversation with short-term memory.
+7. React playfully when the user becomes quiet.
+8. End the conversation when the user says "Goodbye, Sunny."
+
+To stop the program, press `Ctrl+C`.
+
+**Troubleshooting**
+
+| Problem | Possible Solution |
+|---|---|
+| Camera cannot be opened | Check the USB connection and confirm that no other program is using the webcam. |
+| Servo controller is not found | Verify I²C is enabled, check board power, and confirm address `0x40`. |
+| Face detection fails to initialize | Verify that `opencv-data` is installed and the Haar Cascade file exists. |
+| Vosk model not found | Confirm `vosk-model-small-en-us-0.15/` is in the project folder. |
+| Gesture model missing | Confirm `gesture_recognizer.task` was downloaded to the correct directory. |
+| Microphone does not record | Run `arecord -l` and update `micdevice` in `sunny_wave.py`. |
+| Sunny cannot speak | Check the speaker output and verify that `pw-play` works. |
+| AI response fails | Verify the API key, internet connection, and OpenAI API access. |
+| Sunny responds to background noise | Adjust `SUNNY_VOICE_THRESHOLD` according to the recording environment. |
 
 ### 9.4 Important Configuration Notes
 
